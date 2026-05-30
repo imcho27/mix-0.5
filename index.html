@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clarespath</title>
+    <!-- All styles are in style.css -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ============================================================ -->
+    <!-- SAFE EXIT BAR                                                 -->
+    <!-- Always visible at the top of every screen                    -->
+    <!-- Clicking this immediately takes the user to google.co.uk     -->
+    <!-- ============================================================ -->
+    <div id="safe-exit-bar">
+        <div class="safe-brand">
+            <span class="safe-brand-dot"></span>
+            <span class="safe-brand-name">Clarespath</span>
+        </div>
+        <button id="safe-exit-btn" onclick="safeExit()">
+            <span class="safe-exit-dot"></span>
+            <span class="safe-exit-text">Leave this page quickly</span>
+        </button>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- DISCLAIMER BAR                                                -->
+    <!-- Always visible below the safe exit bar                       -->
+    <!-- ============================================================ -->
+    <div id="disclaimer-bar">
+        <p>
+            This tool does not provide legal advice.
+            It helps you prepare information to discuss with a
+            solicitor, accredited adviser or support worker.
+            It does not confirm whether you can apply for a visa.
+        </p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- MAIN APP WRAPPER                                              -->
+    <!-- All steps and pages sit inside this container                -->
+    <!-- ============================================================ -->
+    <div id="app">
+
+        <!-- HEADER -->
+        <header id="main-header">
+            <h1>Clarespath</h1>
+            <p class="header-subtitle">
+                A safe and confidential tool to help you understand your immigration options
+            </p>
+        </header>
+
+        <!-- -------------------------------------------------------- -->
+        <!-- PROGRESS INDICATOR                                        -->
+        <!-- Updated by script.js as the user moves through steps     -->
+        <!-- -------------------------------------------------------- -->
+        <div id="progress-container">
+            <div id="progress-bar-track">
+                <div id="progress-bar-fill"></div>
+            </div>
+            <p id="step-label">Step 1 of 6</p>
+        </div>
+
+
+        <!-- ======================================================== -->
+        <!-- LANDING PAGE                                              -->
+        <!-- User chooses the pathway before the welcome page.        -->
+        <!-- ======================================================== -->
+        <section id="landing-page" class="step-section active">
+
+            <div class="landing-card-grid" aria-label="Choose the option that best matches your situation">
+
+                <button class="landing-card" type="button" onclick="selectPathway('dv')">
+                    <span class="landing-card-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" focusable="false">
+                            <path d="M3 10.5 12 3l9 7.5"></path>
+                            <path d="M5 9.5V21h14V9.5"></path>
+                            <path d="M9.5 14.2c0-1 .8-1.7 1.7-1.7.5 0 1 .2 1.3.6.3-.4.8-.6 1.3-.6.9 0 1.7.7 1.7 1.7 0 1.8-3 3.6-3 3.6s-3-1.8-3-3.6Z"></path>
+                        </svg>
+                    </span>
+                    <span class="landing-card-copy">
+                        <span class="landing-card-title">Domestic abuse</span>
+                        <span class="landing-card-text">Abuse by a partner or family member</span>
+                    </span>
+                </button>
+
+                <button class="landing-card" type="button" onclick="selectPathway('blackmail')">
+                    <span class="landing-card-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" focusable="false">
+                            <path d="M2 12s3.5-5.5 10-5.5S22 12 22 12s-3.5 5.5-10 5.5S2 12 2 12Z"></path>
+                            <path d="m4 4 16 16"></path>
+                        </svg>
+                    </span>
+                    <span class="landing-card-copy">
+                        <span class="landing-card-title">Threats or blackmail</span>
+                        <span class="landing-card-text">Private photos, information or immigration status</span>
+                    </span>
+                </button>
+
+                <button class="landing-card" type="button" onclick="selectPathway('student')">
+                    <span class="landing-card-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" focusable="false">
+                            <path d="m3 8 9-4 9 4-9 4-9-4Z"></path>
+                            <path d="M7 10.5V15c0 1.7 2.2 3 5 3s5-1.3 5-3v-4.5"></path>
+                            <path d="M21 8v6"></path>
+                        </svg>
+                    </span>
+                    <span class="landing-card-copy">
+                        <span class="landing-card-title">Student or young person</span>
+                        <span class="landing-card-text">British or non-British, with or without a visa issue</span>
+                    </span>
+                </button>
+
+            </div>
+
+        </section>
+        <!-- end #landing-page -->
+
+
+        <!-- ======================================================== -->
+        <!-- WELCOME / SAFETY NOTICE PAGE                             -->
+        <!-- User must tick checkbox before entering their pathway.   -->
+        <!-- ======================================================== -->
+        <section id="welcome-page" class="step-section">
+
+            <div class="welcome-hero">
+                <div class="welcome-hero-badge">
+                    <span class="welcome-badge-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" focusable="false">
+                            <rect x="7" y="10" width="10" height="9" rx="2"></rect>
+                            <path d="M9 10V8a3 3 0 0 1 6 0v2"></path>
+                        </svg>
+                    </span>
+                    <span>Private and confidential</span>
+                </div>
+                <h2 class="welcome-hero-title" id="welcome-hero-heading">Understand Your Immigration Options</h2>
+                <p class="welcome-hero-subtitle">
+                    A safe tool to help you prepare for a solicitor conversation.
+                    No data is stored. No detailed descriptions needed.
+                </p>
+                <div class="welcome-hero-plant" aria-hidden="true"></div>
+            </div>
+
+            <div class="welcome-body">
+
+            <!-- ---------------------------------------------------- -->
+            <!-- TRUST / SAFETY CARDS (2x2 grid)                      -->
+            <!-- ---------------------------------------------------- -->
+            <div class="welcome-trust-grid">
+
+                <div class="welcome-trust-card">
+                    <div class="welcome-trust-icon-box" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" focusable="false">
+                            <rect x="6" y="10" width="12" height="10" rx="2"></rect>
+                            <path d="M8 10V8a4 4 0 0 1 8 0v2"></path>
+                            <path d="M12 14v3"></path>
+                        </svg>
+                    </div>
+                    <div class="welcome-trust-body">
+                        <strong class="welcome-trust-title">Private session</strong>
+                        <p class="welcome-trust-text">
+                            Answers stay in your browser only
+                        </p>
+                    </div>
+                </div>
+
+                <div class="welcome-trust-card">
+                    <div class="welcome-trust-icon-box" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" focusable="false">
+                            <path d="M12 4v16"></path>
+                            <path d="M5 7h14"></path>
+                            <path d="M7 7 4 13h6L7 7Z"></path>
+                            <path d="M17 7 14 13h6l-3-6Z"></path>
+                            <path d="M8 20h8"></path>
+                        </svg>
+                    </div>
+                    <div class="welcome-trust-body">
+                        <strong class="welcome-trust-title">Not legal advice</strong>
+                        <p class="welcome-trust-text">
+                            For preparation and information only
+                        </p>
+                    </div>
+                </div>
+
+                <div class="welcome-trust-card">
+                    <div class="welcome-trust-icon-box" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" focusable="false">
+                            <path d="M12 3 5 6v5c0 4.5 2.9 8.7 7 10 4.1-1.3 7-5.5 7-10V6l-7-3Z"></path>
+                            <path d="m10 12 2 2 4-4"></path>
+                        </svg>
+                    </div>
+                    <div class="welcome-trust-body">
+                        <strong class="welcome-trust-title">Safe exit</strong>
+                        <p class="welcome-trust-text">
+                            Leave quickly at any time
+                        </p>
+                    </div>
+                </div>
+
+                <div class="welcome-trust-card">
+                    <div class="welcome-trust-icon-box" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" focusable="false">
+                            <path d="M7 3h8l3 3v15H7V3Z"></path>
+                            <path d="M15 3v4h4"></path>
+                            <path d="M9.5 12h5"></path>
+                            <path d="M9.5 16h4"></path>
+                        </svg>
+                    </div>
+                    <div class="welcome-trust-body">
+                        <strong class="welcome-trust-title">No detail needed</strong>
+                        <p class="welcome-trust-text">
+                            General questions only
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+            <!-- end .welcome-trust-grid -->
+
+            <!-- ---------------------------------------------------- -->
+            <!-- WHAT THIS TOOL DOES CARD                              -->
+            <!-- ---------------------------------------------------- -->
+            <div class="welcome-what-card">
+                <div class="welcome-what-body">
+                    <h3 class="welcome-what-title">This tool will help you</h3>
+
+                    <div class="welcome-check-item">
+                        <span class="welcome-check-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" focusable="false">
+                                <path d="m6 12 4 4 8-8"></path>
+                            </svg>
+                        </span>
+                        <span class="welcome-check-text" id="welcome-bullet-1">
+                            Create a simple DV case summary to share with a solicitor
+                        </span>
+                    </div>
+
+                    <div class="welcome-check-item">
+                        <span class="welcome-check-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" focusable="false">
+                                <path d="m6 12 4 4 8-8"></path>
+                            </svg>
+                        </span>
+                        <span class="welcome-check-text" id="welcome-bullet-2">
+                            Understand your visa options without describing specific incidents
+                        </span>
+                    </div>
+
+                    <div class="welcome-check-item">
+                        <span class="welcome-check-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" focusable="false">
+                                <path d="m6 12 4 4 8-8"></path>
+                            </svg>
+                        </span>
+                        <span class="welcome-check-text" id="welcome-bullet-3">
+                            Find local support services near you
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ---------------------------------------------------- -->
+            <!-- AGREEMENT CHECKBOX                                    -->
+            <!-- id="welcome-agree" must not change — used by JS      -->
+            <!-- ---------------------------------------------------- -->
+            <div class="welcome-agreement">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="welcome-agree" name="welcome-agree">
+                    <span>
+                        <span class="welcome-agreement-label">Before you continue</span>
+                        <span class="welcome-agreement-text">
+                            I understand this tool is for information and preparation only and is not legal advice.
+                        </span>
+                    </span>
+                </label>
+            </div>
+
+            <!-- Validation error — shown by script.js if checkbox not ticked -->
+            <p class="validation-error" id="error-welcome"></p>
+
+            <div class="button-row">
+                <button class="btn-back" type="button" onclick="showStep('landing')">&#8592; Back</button>
+                <button class="btn-next" onclick="startTool()">
+                    <span>Start Private Summary</span>
+                    <span class="welcome-start-arrow" aria-hidden="true">&#8594;</span>
+                </button>
+            </div>
+
+            <p class="welcome-footer-note">
+                Not legal advice. No personal data is collected or stored. For discussion with a solicitor or support worker only.
+                <span>&copy; 2026 Clarespath &middot; Independent tool &middot; Not part of the Home Office, police or any government service</span>
+            </p>
+
+            </div>
+
+        </section>
+        <!-- end #welcome-page -->
+
+
+        <!-- ======================================================== -->
+        <!-- BLACKMAIL MINI-STEP                                       -->
+        <!-- Shown after welcome for the blackmail pathway.           -->
+        <!-- ======================================================== -->
+        <section id="blackmail-mini-step" class="step-section">
+
+            <h2 class="step-title">Threats or Blackmail</h2>
+            <p class="step-intro">
+                You can use this tool without describing private details. Choose the safest options below,
+                and keep any screenshots or messages only if it is safe for you to do so.
+            </p>
+
+            <div class="form-group">
+                <label>What best describes what is happening? (Select all that apply)</label>
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="blackmail-type" value="private-images">
+                        Threats to share private photos or videos
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="blackmail-type" value="status-threats">
+                        Threats to use my immigration status against me
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="blackmail-type" value="exposure">
+                        Threats to expose personal information
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="blackmail-type" value="money-demands">
+                        Demands for money to stay quiet
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="blackmail-type" value="relationship-demands">
+                        Demands to stay in the relationship
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="blackmail-type" value="self-harm-threats">
+                        Threats to hurt themselves if you leave
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="blackmail-type" value="false-reports">
+                        Threats to report you to police or make false accusations
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="blackmail-type" value="children-threats">
+                        Threats involving your children
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="blackmail-type" value="prefer-not-to-say">
+                        I prefer not to say
+                    </label>
+                </div>
+            </div>
+
+            <p class="validation-error" id="error-step-blackmail"></p>
+
+            <div class="button-row">
+                <button class="btn-back" onclick="showStep('welcome')">&#8592; Back</button>
+                <button class="btn-next" onclick="nextStep('blackmail')">Continue &#8594;</button>
+            </div>
+
+        </section>
+
+
+        <!-- ======================================================== -->
+        <!-- STEP 1: ELIGIBILITY CHECK                                 -->
+        <!-- ======================================================== -->
+        <section id="step-1" class="step-section">
+
+            <h2 class="step-title">Step 1: Eligibility Check</h2>
+            <p class="step-intro">
+                Please answer the questions below. There are no right or wrong answers.
+                Your responses help us understand your situation.
+            </p>
+
+            <!-- Visa Type -->
+            <div class="form-group">
+                <label for="visa-type">
+                    What was your most recent visa or permission to stay in the UK?
+                </label>
+                <select id="visa-type" name="visa-type">
+                    <option value="">-- Please select --</option>
+                    <option value="spouse-civil-partner">Spouse or Civil Partner Visa</option>
+                    <option value="unmarried-partner">Unmarried Partner Visa</option>
+                    <option value="fiance">Fianc&eacute;(e) Visa</option>
+                    <option value="leave-to-remain-partner">Leave to Remain as a Partner</option>
+                    <option value="refugee">Refugee or Humanitarian Protection</option>
+                    <option value="student">Student Visa</option>
+                    <option value="work-visa">Work Visa</option>
+                    <option value="visitor">Visitor Visa</option>
+                    <option value="eea-eu">EU / EEA Settlement Scheme (Pre-Settled or Settled Status)</option>
+                    <option value="no-leave">No current leave / overstayed</option>
+                    <option value="other">Other</option>
+                    <option value="not-sure">I am not sure</option>
+                </select>
+            </div>
+
+            <!-- Location -->
+            <div class="form-group">
+                <label>Are you applying from inside the UK or from overseas?</label>
+                <div class="radio-group">
+                    <label class="radio-label">
+                        <input type="radio" name="location" value="inside-uk">
+                        Inside the UK
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="location" value="overseas">
+                        Overseas (outside the UK)
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="location" value="not-sure">
+                        I am not sure
+                    </label>
+                </div>
+            </div>
+
+            <!-- Validation error message (shown by script.js if needed) -->
+            <p class="validation-error" id="error-step-1"></p>
+
+            <div class="button-row">
+                <button class="btn-next" onclick="nextStep(1)">Next &#8594;</button>
+            </div>
+
+        </section>
+
+
+        <!-- ======================================================== -->
+        <!-- STEP 2: RELATIONSHIP BREAKDOWN                            -->
+        <!-- ======================================================== -->
+        <section id="step-2" class="step-section">
+
+            <h2 class="step-title">Step 2: Relationship Breakdown</h2>
+            <p class="step-intro">
+                These questions help us understand the circumstances of your relationship ending.
+                Please answer as honestly as you feel comfortable.
+            </p>
+
+            <!-- Relationship permanently broken down -->
+            <div class="form-group">
+                <label>Has your relationship with your partner permanently broken down?</label>
+                <div class="radio-group">
+                    <label class="radio-label">
+                        <input type="radio" name="relationship-breakdown" value="yes">
+                        Yes
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="relationship-breakdown" value="no">
+                        No
+                    </label>
+                </div>
+            </div>
+
+            <!-- Breakdown caused by domestic abuse -->
+            <div class="form-group">
+                <label>
+                    Do you believe the breakdown of your relationship happened because of domestic abuse?
+                </label>
+                <div class="radio-group">
+                    <label class="radio-label">
+                        <input type="radio" name="abuse-caused-breakdown" value="yes">
+                        Yes
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="abuse-caused-breakdown" value="no">
+                        No
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="abuse-caused-breakdown" value="unsure">
+                        I am not sure
+                    </label>
+                </div>
+            </div>
+
+            <p class="validation-error" id="error-step-2"></p>
+
+            <div class="button-row">
+                <button class="btn-back" onclick="prevStep(2)">&#8592; Back</button>
+                <button class="btn-next" onclick="nextStep(2)">Next &#8594;</button>
+            </div>
+
+        </section>
+
+
+        <!-- ======================================================== -->
+        <!-- STEP 3: TYPES OF ABUSE                                    -->
+        <!-- ======================================================== -->
+        <section id="step-3" class="step-section">
+
+            <h2 class="step-title">Step 3: Types of Abuse</h2>
+            <p class="step-intro">
+                Please select the types of abuse you have experienced.
+                You do not need to describe what happened in detail.
+                All forms of abuse are taken seriously.
+            </p>
+
+            <!-- Abuse type checkboxes -->
+            <div class="form-group">
+                <label>What types of abuse have you experienced? (Select all that apply)</label>
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="abuse-type" value="physical">
+                        Physical abuse
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="abuse-type" value="emotional">
+                        Emotional or psychological abuse
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="abuse-type" value="financial">
+                        Financial or economic abuse
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="abuse-type" value="coercive-control">
+                        Coercive control
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="abuse-type" value="sexual">
+                        Sexual abuse
+                    </label>
+                    <label class="checkbox-label" id="abuse-type-immigration">
+                        <input type="checkbox" name="abuse-type" value="immigration-control">
+                        Immigration-related abuse (e.g. threats to report you to the Home Office)
+                    </label>
+                    <label class="checkbox-label" id="abuse-type-digital">
+                        <input type="checkbox" name="abuse-type" value="digital">
+                        Digital or online abuse (e.g. monitoring your devices or accounts)
+                    </label>
+                    <label class="checkbox-label" id="abuse-type-threats">
+                        <input type="checkbox" name="abuse-type" value="threats">
+                        Threats or intimidation
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="abuse-type" value="isolation">
+                        Isolation from family or friends
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="abuse-type" value="other">
+                        Other
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="abuse-type" value="prefer-not-to-say">
+                        I prefer not to say
+                    </label>
+                </div>
+            </div>
+
+            <p class="validation-error" id="error-step-3"></p>
+
+            <div class="button-row">
+                <button class="btn-back" onclick="prevStep(3)">&#8592; Back</button>
+                <button class="btn-next" onclick="nextStep(3)">Next &#8594;</button>
+            </div>
+
+        </section>
+
+
+        <!-- ======================================================== -->
+        <!-- STEP 4: EVIDENCE COLLECTED                                -->
+        <!-- ======================================================== -->
+        <section id="step-4" class="step-section">
+
+            <h2 class="step-title">Step 4: Evidence Collected</h2>
+            <p class="step-intro">
+                Please tell us what supporting documents or evidence you currently have.
+                Do not worry if you have very little — evidence is considered in the round.
+            </p>
+
+            <!-- Evidence checkboxes -->
+            <div class="form-group">
+                <label>What evidence do you currently have? (Select all that apply)</label>
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="evidence" value="police-report">
+                        Police report or crime reference number
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="evidence" value="medical-records">
+                        Medical records or GP notes
+                    </label>
+                    <label class="checkbox-label" id="evidence-injunction">
+                        <input type="checkbox" name="evidence" value="injunction">
+                        Injunction or restraining order
+                    </label>
+                    <label class="checkbox-label" id="evidence-social-services">
+                        <input type="checkbox" name="evidence" value="social-services">
+                        Social services letter or referral
+                    </label>
+                    <label class="checkbox-label" id="evidence-refuge">
+                        <input type="checkbox" name="evidence" value="refuge-letter">
+                        Letter from a refuge or shelter
+                    </label>
+                    <label class="checkbox-label" id="evidence-dv-support">
+                        <input type="checkbox" name="evidence" value="dv-support-letter">
+                        Letter from a domestic abuse support organisation
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="evidence" value="witness-statements">
+                        Witness statements from family or friends
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="evidence" value="messages">
+                        Screenshots or records of threatening messages
+                    </label>
+                    <label class="checkbox-label" id="evidence-counsellor">
+                        <input type="checkbox" name="evidence" value="counsellor-letter">
+                        Letter from a counsellor or therapist
+                    </label>
+                    <div id="evidence-blackmail-extras" style="display:none">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="evidence" value="social-media-profiles">
+                            Screenshots of social media profiles or usernames
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="evidence" value="payment-records">
+                            Bank statements or payment records
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="evidence" value="call-logs">
+                            Call logs or voicemails
+                        </label>
+                    </div>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="evidence" value="no-evidence">
+                        I do not have any evidence at the moment
+                    </label>
+                </div>
+            </div>
+
+            <p class="validation-error" id="error-step-4"></p>
+
+            <div class="button-row">
+                <button class="btn-back" onclick="prevStep(4)">&#8592; Back</button>
+                <button class="btn-next" onclick="nextStep(4)">Next &#8594;</button>
+            </div>
+
+        </section>
+
+
+        <!-- ======================================================== -->
+        <!-- STEP 5: CURRENT SITUATION & URGENCY                      -->
+        <!-- ======================================================== -->
+        <section id="step-5" class="step-section">
+
+            <h2 class="step-title">Step 5: Current Situation &amp; Urgency</h2>
+            <p class="step-intro">
+                These questions help us understand your current circumstances.
+                Please answer as many as you feel safe and comfortable to do so.
+            </p>
+
+            <!-- Still living with abuser -->
+            <div class="form-group">
+                <label>Are you still living with the abuser?</label>
+                <div class="radio-group">
+                    <label class="radio-label">
+                        <input type="radio" name="still-living-with-abuser" value="yes">
+                        Yes
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="still-living-with-abuser" value="no">
+                        No
+                    </label>
+                </div>
+            </div>
+
+            <!-- Worried abuser will find out -->
+            <div class="form-group" id="dv-only-abuser-finds-out">
+                <label>Are you worried the abuser will find out about this application?</label>
+                <div class="radio-group">
+                    <label class="radio-label">
+                        <input type="radio" name="worried-abuser-finds-out" value="yes">
+                        Yes
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="worried-abuser-finds-out" value="no">
+                        No
+                    </label>
+                </div>
+            </div>
+
+            <!-- Urgent help with housing or money -->
+            <div class="form-group">
+                <label>Do you need urgent help with housing or money?</label>
+                <div class="radio-group">
+                    <label class="radio-label">
+                        <input type="radio" name="urgent-help" value="yes">
+                        Yes
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="urgent-help" value="no">
+                        No
+                    </label>
+                </div>
+            </div>
+
+            <!-- UKVI account access -->
+            <div class="form-group" id="dv-only-ukvi-access">
+                <label>
+                    Do you have access to your own UKVI (UK Visas and Immigration) online account?
+                </label>
+                <div class="radio-group">
+                    <label class="radio-label">
+                        <input type="radio" name="ukvi-access" value="yes">
+                        Yes
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="ukvi-access" value="no">
+                        No
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="ukvi-access" value="not-sure">
+                        I am not sure
+                    </label>
+                </div>
+            </div>
+
+            <!-- Dependent children -->
+            <div class="form-group" id="children-question-group">
+                <label>
+                    Do you have any dependent children who are applying with you
+                    or affected by this situation?
+                </label>
+                <div class="radio-group">
+                    <label class="radio-label">
+                        <input type="radio" name="has-children" value="yes"
+                            onclick="showChildrenQuestions()">
+                        Yes
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="has-children" value="no"
+                            onclick="hideChildrenQuestions()">
+                        No
+                    </label>
+                </div>
+            </div>
+
+            <!-- ---------------------------------------------------- -->
+            <!-- CHILDREN FOLLOW-UP QUESTIONS                          -->
+            <!-- Hidden by default. Shown by script.js when Yes above  -->
+            <!-- ---------------------------------------------------- -->
+            <div id="children-questions" class="conditional-section">
+
+                <div class="form-group">
+                    <label for="children-count">How many dependent children?</label>
+                    <input
+                        type="number"
+                        id="children-count"
+                        name="children-count"
+                        min="1"
+                        max="20"
+                        placeholder="Enter a number"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Are any of them under 18 years old?</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="children-under-18" value="yes">
+                            Yes
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="children-under-18" value="no">
+                            No
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Does any child have a disability or additional needs?</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="children-disability" value="yes">
+                            Yes
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="children-disability" value="no">
+                            No
+                        </label>
+                    </div>
+                </div>
+
+            </div>
+            <!-- end #children-questions -->
+
+            <!-- Visa expiry date -->
+            <div class="form-group" id="dv-only-visa-expiry">
+                <label>When does your current visa or leave to remain expire?</label>
+                <div class="expiry-row">
+                    <select id="visa-expiry-month" name="visa-expiry-month">
+                        <option value="">Month</option>
+                        <option value="01">January</option>
+                        <option value="02">February</option>
+                        <option value="03">March</option>
+                        <option value="04">April</option>
+                        <option value="05">May</option>
+                        <option value="06">June</option>
+                        <option value="07">July</option>
+                        <option value="08">August</option>
+                        <option value="09">September</option>
+                        <option value="10">October</option>
+                        <option value="11">November</option>
+                        <option value="12">December</option>
+                    </select>
+                    <select id="visa-expiry-year" name="visa-expiry-year">
+                        <option value="">Year</option>
+                        <option value="2024">2024</option>
+                        <option value="2025">2025</option>
+                        <option value="2026">2026</option>
+                        <option value="2027">2027</option>
+                        <option value="2028">2028</option>
+                        <option value="2029">2029</option>
+                        <option value="2030">2030</option>
+                        <option value="dont-know">I don't know</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Previous Home Office contact -->
+            <div class="form-group" id="dv-only-home-office-contact">
+                <label>
+                    Have you had any previous contact with the Home Office about this situation
+                    (for example, a refusal or a request for more information)?
+                </label>
+                <div class="radio-group">
+                    <label class="radio-label">
+                        <input type="radio" name="home-office-contact" value="yes">
+                        Yes
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="home-office-contact" value="no">
+                        No
+                    </label>
+                </div>
+            </div>
+
+            <p class="validation-error" id="error-step-5"></p>
+
+            <div class="button-row">
+                <button class="btn-back" onclick="prevStep(5)">&#8592; Back</button>
+                <button class="btn-next" onclick="nextStep(5)">Generate My Summary &#8594;</button>
+            </div>
+
+        </section>
+
+
+        <!-- ======================================================== -->
+        <!-- STEP 6: RESULTS — YOUR DV CASE SUMMARY                   -->
+        <!-- ======================================================== -->
+        <section id="step-6" class="step-section">
+
+            <div class="results-hero">
+                <div class="results-hero-badge">
+                    <span class="results-hero-dot"></span>
+                    <span>Summary complete</span>
+                </div>
+                <h2 class="results-hero-title">
+                    Here's what to do next
+                </h2>
+                <p class="results-hero-subtitle">
+                    Your case summary is ready
+                </p>
+            </div>
+
+            <div class="results-body">
+
+                <!-- Two-column premium results layout -->
+                <div id="results-layout">
+
+                    <!-- ------------------------------------------------ -->
+                    <!-- LEFT COLUMN: main summary content                 -->
+                    <!-- ------------------------------------------------ -->
+                    <div id="results-main">
+
+                        <h2 class="results-heading" id="results-main-heading">Your DV Case Summary</h2>
+
+                        <!-- Inline reassurance text -->
+                        <div class="results-disclaimer hidden">
+                            <p>
+                                This summary is based only on the answers you provided.
+                                It is for preparation and discussion purposes only and is
+                                <strong>not legal advice</strong>.
+                            </p>
+                        </div>
+
+                        <!-- Important notice box -->
+                        <div class="results-important-box">
+                            <strong class="results-important-title">Important</strong>
+                            <p>
+                                This is not a Home Office decision or legal advice.
+                                It does not confirm whether you can apply for a visa.
+                            </p>
+                        </div>
+
+                        <!-- -------------------------------------------- -->
+                        <!-- SUGGESTED NEXT STEPS                          -->
+                        <!-- -------------------------------------------- -->
+                        <!-- DOWNLOAD BANNER — moved from Step 1 -->
+                        <div id="suggested-next-steps" class="next-steps-box">
+                            <h3>Suggested next steps</h3>
+                            <p class="next-steps-intro">
+                                You do not need to do everything today. Start with the safest step for you.
+                            </p>
+                            <div class="next-step-list" id="suggested-next-steps-list">
+
+                                <div class="next-step-item">
+                                    <div class="next-step-number">1</div>
+                                    <div class="next-step-content">
+                                        <span class="next-step-priority">Step 1</span>
+                                        <h4 class="next-step-title">Download your summary only if safe</h4>
+                                        <p class="next-step-description">
+                                            Only download if your device is private and no one else checks it.
+                                            If someone monitors your phone, email, downloads folder or cloud storage,
+                                            do not download &mdash; speak to a support worker first.
+                                        </p>
+                                        <div class="download-summary-banner">
+                                            <label class="evidence-checklist-label">
+                                                <input type="checkbox" id="evidence-checklist-toggle">
+                                                Add evidence checklist to my summary
+                                            </label>
+                                            <button class="download-summary-btn" onclick="downloadSummary()">
+                                                Download summary
+                                            </button>
+                                        </div>
+                                        <p class="download-summary-note">
+                                            The file is saved on your device only. Clarespath does not receive a copy.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="next-step-item">
+                                    <div class="next-step-number">2</div>
+                                    <div class="next-step-content">
+                                        <span class="next-step-priority">Step 2</span>
+                                        <h4 class="next-step-title">Speak to a solicitor or legal adviser</h4>
+                                        <p class="next-step-description">
+                                            A solicitor or accredited adviser can explain your options. Some legal aid
+                                            firms may offer free initial help.
+                                        </p>
+                                        <p class="next-step-note">
+                                            There is no deadline. You can come back to this page anytime.
+                                        </p>
+                                        <div class="civil-legal-advice-box">
+                                            <h5>Civil Legal Advice &mdash; free eligibility check</h5>
+                                            <p class="civil-legal-advice-phone">0345 345 4345</p>
+                                            <p>Monday to Friday 9am to 8pm &middot; Saturday 9am to 12:30pm</p>
+                                            <p>
+                                                They will ask about your legal problem and your income.
+                                                If your partner controls your money or you have no income,
+                                                you may still qualify. The call is confidential.
+                                            </p>
+                                        </div>
+                                        <div class="official-links-box">
+                                            <div class="official-links-section">
+                                                <div class="official-links-heading">
+                                                    Speak to someone now
+                                                </div>
+                                                <a class="official-link-btn"
+                                                    href="https://chat.womensaid.org.uk"
+                                                    target="_blank"
+                                                    rel="noopener noreferrer">
+                                                    Women's Aid webchat
+                                                    <span class="official-link-sub">
+                                                        Safer than phone if calls are monitored
+                                                    </span>
+                                                </a>
+                                                <a class="official-link-btn"
+                                                    href="tel:08082000247">
+                                                    Call helpline: 0808 2000 247
+                                                    <span class="official-link-sub">
+                                                        Free, confidential, 24 hours
+                                                    </span>
+                                                </a>
+                                            </div>
+                                            <div class="official-links-divider"></div>
+                                            <div class="official-links-section">
+                                                <div class="official-links-heading">
+                                                    Find a solicitor or legal aid
+                                                </div>
+                                                <a class="official-link-btn"
+                                                    href="https://find-legal-advice.justice.gov.uk/"
+                                                    target="_blank"
+                                                    rel="noopener noreferrer">
+                                                    Find a legal adviser near you
+                                                    <span class="official-link-sub">
+                                                        Ministry of Justice free finder
+                                                    </span>
+                                                </a>
+                                                <a class="official-link-btn"
+                                                    href="https://www.gov.uk/check-legal-aid"
+                                                    target="_blank"
+                                                    rel="noopener noreferrer">
+                                                    Check if you can get legal aid
+                                                    <span class="official-link-sub">
+                                                        Check your eligibility for free legal aid
+                                                    </span>
+                                                </a>
+                                            </div>
+                                            <p class="official-links-note">
+                                                Clarespath is not connected to these services.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="next-step-item">
+                                    <div class="next-step-number">3</div>
+                                    <div class="next-step-content">
+                                        <span class="next-step-priority">Step 3</span>
+                                        <h4 class="next-step-title">Find support near you</h4>
+                                        <p class="next-step-description">
+                                            Support may be available locally or nationally. You do not need to be
+                                            ready to leave to ask questions.
+                                        </p>
+                                        <button
+                                            id="results-support-cta"
+                                            class="next-step-download"
+                                            style="background-color: transparent; color: #085041; border-color: #085041;"
+                                            onclick="showSupportPage()"
+                                        >
+                                            Find support
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="next-step-item">
+                                    <div class="next-step-number">4</div>
+                                    <div class="next-step-content">
+                                        <span class="next-step-priority">Step 4</span>
+                                        <h4 class="next-step-title">Ask a support worker for a letter</h4>
+                                        <p class="next-step-description">
+                                            A support worker, refuge worker, domestic abuse adviser or safeguarding
+                                            professional can write a letter about your situation. You do not need this
+                                            before speaking to a solicitor.
+                                        </p>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- -------------------------------------------- -->
+                        <!-- SUMMARY OUTPUT                                -->
+                        <!-- Populated entirely by script.js              -->
+                        <!-- -------------------------------------------- -->
+                        <div id="summary-output"></div>
+
+                        <!-- -------------------------------------------- -->
+                        <!-- LEGAL / SAFETY DISCLAIMER BOX                -->
+                        <!-- -------------------------------------------- -->
+                        <div id="results-legal-disclaimer" class="results-full-disclaimer">
+                            <p>
+                                This tool does not provide legal advice, does not confirm eligibility,
+                                and does not guarantee any Home Office decision.
+                                Domestic abuse immigration cases are evidence-sensitive and should be
+                                reviewed by a qualified adviser or solicitor where possible.
+                            </p>
+                        </div>
+
+                        <!-- -------------------------------------------- -->
+                        <!-- PERSONAL STATEMENT GUIDANCE                   -->
+                        <!-- Hidden by default, toggled by script.js      -->
+                        <!-- -------------------------------------------- -->
+                        <div id="personal-statement-guidance" class="info-box hidden">
+                            <h3>Writing Your Personal Statement</h3>
+                            <p>
+                                Your personal statement is an important part of your application.
+                                Here are some guidance points to help you get started:
+                            </p>
+                            <ul>
+                                <li>Write in your own words. You do not need formal or legal language.</li>
+                                <li>Describe the relationship and when things began to change.</li>
+                                <li>Explain how the abuse affected you and, if relevant, your children.</li>
+                                <li>Include dates and details where you feel safe and comfortable to do so.</li>
+                                <li>Explain why the relationship has permanently broken down.</li>
+                                <li>Mention any steps you have taken to leave or seek help.</li>
+                                <li>You do not need to include every incident &mdash; focus on what feels most important to you.</li>
+                                <li>A solicitor can help you review and refine your statement before submission.</li>
+                            </ul>
+                            <p class="info-note">
+                                Your statement will be read with care and sensitivity by the Home Office caseworker.
+                                Trauma and the impact of abuse are taken into account.
+                            </p>
+                        </div>
+
+                        <!-- -------------------------------------------- -->
+                        <!-- SOLICITOR CONTACT                             -->
+                        <!-- Hidden by default, toggled by script.js      -->
+                        <!-- -------------------------------------------- -->
+                        <div id="solicitor-contact" class="info-box hidden">
+                            <h3>Speak to a Solicitor</h3>
+                            <p>
+                                Our team at <strong>KQ Solicitors</strong> specialises in domestic abuse
+                                immigration cases. We provide a confidential, sensitive, and professional consultation.
+                            </p>
+                            <p>
+                                To book a consultation, please contact us directly.
+                                All enquiries are handled with the strictest confidentiality.
+                            </p>
+                            <p class="info-note">
+                                Please do not share sensitive personal details by email without
+                                speaking to us first.
+                            </p>
+                        </div>
+
+                    </div>
+                    <!-- end #results-main -->
+
+                    <!-- ------------------------------------------------ -->
+                    <!-- RIGHT COLUMN: status / support panel             -->
+                    <!-- ------------------------------------------------ -->
+                    <div id="results-panel">
+                        <div class="results-panel-inner">
+
+                            <div class="results-panel-icon"></div>
+
+                            <h3 class="results-panel-heading">Summary Prepared</h3>
+
+                            <p class="results-panel-text">
+                                This summary is based on your answers and is for preparation only.
+                            </p>
+
+                            <div class="trust-pills">
+                                <span class="trust-pill">Private browser session</span>
+                                <span class="trust-pill">Not legal advice</span>
+                                <span class="trust-pill">No data stored</span>
+                            </div>
+
+                        </div>
+
+                        <div class="results-emergency-block">
+                            <div class="results-emergency-label">If you are in immediate danger</div>
+                            <div class="results-emergency-number">Call 999</div>
+                            <p>For police, ambulance or fire. Only call if you or someone else is in danger right now.</p>
+                        </div>
+                    </div>
+                    <!-- end #results-panel -->
+
+                </div>
+                <!-- end #results-layout -->
+
+                <footer class="step-6-footer">
+                    <p>
+                        Not legal advice. No personal data is collected or stored by this tool.
+                        For discussion with a qualified solicitor or accredited adviser only.
+                    </p>
+                    <nav class="step-6-footer-links" aria-label="Clarespath information links">
+                        <a href="#">How to hide this visit</a>
+                        <a href="#">Privacy and safety</a>
+                        <a href="#">Safeguarding and ethics</a>
+                        <a href="#">For professionals</a>
+                    </nav>
+                    <p class="step-6-footer-smallprint">
+                        Clarespath is independent. Not part of the Home Office, police or any government service.
+                    </p>
+                </footer>
+
+            </div>
+            <!-- end .results-body -->
+
+        </section>
+        <!-- end #step-6 -->
+
+
+        <!-- ======================================================== -->
+        <!-- LOCAL SUPPORT PAGE                                        -->
+        <!-- Shown when user clicks "Find Local Support"              -->
+        <!-- ======================================================== -->
+        <section id="support-page" class="step-section">
+
+            <div class="support-page-shell">
+                <div class="support-disclaimer-strip">
+                    <span class="support-disclaimer-icon" aria-hidden="true"></span>
+                    <p>
+                        Clarespath does not provide legal advice. This tool helps you prepare information to discuss with a solicitor, accredited adviser or support worker.
+                    </p>
+                </div>
+
+                <div class="support-hero">
+                    <div class="support-hero-content">
+                        <h2>Find support near you</h2>
+                        <p>
+                            Free and confidential. You do not need to be ready to leave
+                            or take any action to contact these services.
+                        </p>
+                        <p class="support-hero-reassurance">
+                            You can choose the safest option for you. You do not need to call anyone if it is not safe.
+                        </p>
+                        <div class="support-safety-notice">
+                            <span class="support-safety-icon" aria-hidden="true"></span>
+                            <p>
+                                If your device is monitored, use webchat or visit from a safer device.
+                                <!-- TODO: verify final online safety URL before public launch -->
+                                <a href="#" aria-label="How to hide this visit">How to hide this visit</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="support-body">
+                    <section class="support-section" aria-labelledby="safest-options-heading">
+                        <h3 id="safest-options-heading" class="support-section-heading">Safest options first</h3>
+
+                        <article class="support-option support-option-primary">
+                            <div class="support-option-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" focusable="false">
+                                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 17 0Z"></path>
+                                </svg>
+                            </div>
+                            <div class="support-option-content">
+                                <span class="support-option-label">Safest if calls are monitored</span>
+                                <h4>Women's Aid webchat</h4>
+                                <p>Available if you cannot make phone calls safely. No phone number needed.</p>
+                                <p class="support-warning-note">Only open if your device is private and no one is watching.</p>
+                                <!-- TODO: verify official Women's Aid webchat URL before public launch -->
+                                <a class="support-action-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="Open Women's Aid webchat in a new tab" onclick="window.open('https://chat.womensaid.org.uk', '_blank', 'noopener,noreferrer')">
+                                    Open Women's Aid webchat
+                                </a>
+                                <p class="support-safety-note">Only open if your device is private and no one else can see your screen.</p>
+                                <p class="support-small-text">
+                                    Available Mon&ndash;Fri 10am&ndash;4pm. National Helpline chat may be open at other times.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="support-option support-option-safety">
+                            <div class="support-option-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" focusable="false">
+                                    <path d="M12 3 5 6v5c0 4.5 2.9 8.7 7 10 4.1-1.3 7-5.5 7-10V6l-7-3Z"></path>
+                                </svg>
+                            </div>
+                            <div class="support-option-content">
+                                <h4>How to hide this visit</h4>
+                                <p>Delete history, close safely, use private browsing or a trusted device.</p>
+                                <!-- TODO: verify final online safety URL before public launch -->
+                                <a class="support-card-link" href="#" aria-label="Open information about how to hide this visit">Read safety steps</a>
+                            </div>
+                        </article>
+                    </section>
+
+                    <section class="support-section" aria-labelledby="local-national-heading">
+                        <h3 id="local-national-heading" class="support-section-heading">Local and national support</h3>
+
+                        <article class="support-option">
+                            <div class="support-option-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" focusable="false">
+                                    <path d="M12 21s7-5.6 7-11a7 7 0 0 0-14 0c0 5.4 7 11 7 11Z"></path>
+                                    <circle cx="12" cy="10" r="2.4"></circle>
+                                </svg>
+                            </div>
+                            <div class="support-option-content">
+                                <h4>Local support &mdash; Luton and Bedfordshire</h4>
+                                <p>Women's Aid Luton, Luton All Women's Centre, Victim Support Luton and other local services.</p>
+                                <p class="support-note">Outside Luton? Use the national helpline below to find support near you.</p>
+                            </div>
+                        </article>
+
+                        <article class="support-option">
+                            <div class="support-option-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" focusable="false">
+                                    <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"></path>
+                                </svg>
+                            </div>
+                            <div class="support-option-content">
+                                <h4>National Domestic Abuse Helpline</h4>
+                                <p class="support-phone">0808 2000 247</p>
+                                <p>Free and confidential &middot; 24 hours</p>
+                            </div>
+                        </article>
+                    </section>
+
+                    <section class="emergency-block" aria-labelledby="emergency-heading">
+                        <div class="emergency-icon" aria-hidden="true"></div>
+                        <div>
+                            <h3 id="emergency-heading" class="emergency-label">If you are in immediate danger</h3>
+                            <div class="emergency-number">Call 999</div>
+                            <p class="emergency-detail">
+                                For police, ambulance or fire. Only call if you or someone else is in danger right now.
+                            </p>
+                        </div>
+                    </section>
+
+                    <div class="button-row support-back-row">
+                        <button class="btn-back" onclick="showStep(6)">
+                            Back to my summary
+                        </button>
+                    </div>
+
+                    <footer class="support-footer">
+                        <p>Not legal advice. No personal data is collected or stored.</p>
+                    </footer>
+                </div>
+            </div>
+            <!-- end .support-body -->
+
+        </section>
+        <!-- end #support-page -->
+
+
+        <!-- ======================================================== -->
+        <!-- STUDENT SUPPORT PAGE                                      -->
+        <!-- Shown when state.pathway === 'student' and user clicks   -->
+        <!-- "Find support near me" on the results page.              -->
+        <!-- DV support page above is not touched.                    -->
+        <!-- ======================================================== -->
+        <section id="support-page-student" class="step-section">
+
+            <div class="support-page-shell">
+
+                <div class="support-hero">
+                    <div class="support-hero-content">
+                        <h2>Find support near you</h2>
+                        <p>
+                            Free and confidential. You do not need to be in danger to reach out.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="support-body">
+
+                    <section class="support-section" aria-labelledby="student-talk-heading">
+                        <h3 id="student-talk-heading" class="support-section-heading">Talk or chat online</h3>
+                        <div class="helpline-pair">
+                            <div class="helpline-card">
+                                <div class="helpline-name">Childline</div>
+                                <div class="helpline-number">0800 1111</div>
+                                <div class="helpline-tag">Under 19s &middot; Free &middot; 24 hours</div>
+                                <a class="helpline-link" href="https://www.childline.org.uk" target="_blank" rel="noopener noreferrer">childline.org.uk</a>
+                            </div>
+                            <div class="helpline-card">
+                                <div class="helpline-name">The Mix</div>
+                                <div class="helpline-number">0808 808 4994</div>
+                                <div class="helpline-tag">Under 25s &middot; Free</div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="support-section" aria-labelledby="student-online-heading">
+                        <h3 id="student-online-heading" class="support-section-heading">Report online abuse</h3>
+                        <div class="helpline-pair">
+                            <div class="helpline-card">
+                                <div class="helpline-name">CEOP</div>
+                                <a class="helpline-link" href="https://www.ceop.police.uk" target="_blank" rel="noopener noreferrer">ceop.police.uk</a>
+                                <div class="helpline-tag">Under 18s &middot; Online sexual abuse</div>
+                            </div>
+                            <div class="helpline-card">
+                                <div class="helpline-name">The Cyber Helpline</div>
+                                <a class="helpline-link" href="https://www.thecyberhelpline.com" target="_blank" rel="noopener noreferrer">thecyberhelpline.com</a>
+                                <div class="helpline-tag">Digital abuse &middot; Image threats &middot; Free</div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="support-section" aria-labelledby="student-more-heading">
+                        <h3 id="student-more-heading" class="support-section-heading">More support</h3>
+                        <div class="helpline-grid">
+                            <div class="helpline-card">
+                                <div class="helpline-name">Victim Support</div>
+                                <div class="helpline-number">08 08 16 89 111</div>
+                                <div class="helpline-tag">Free &middot; 24 hours</div>
+                            </div>
+                            <div class="helpline-card">
+                                <div class="helpline-name">Samaritans</div>
+                                <div class="helpline-number">116 123</div>
+                                <div class="helpline-tag">Free &middot; 24 hours</div>
+                            </div>
+                            <div class="helpline-card">
+                                <div class="helpline-name">Muslim Youth Helpline</div>
+                                <div class="helpline-number">0808 808 2008</div>
+                                <div class="helpline-tag">Free &middot; Confidential</div>
+                            </div>
+                            <div class="helpline-card">
+                                <div class="helpline-name">Young Minds</div>
+                                <a class="helpline-link" href="https://www.youngminds.org.uk" target="_blank" rel="noopener noreferrer">youngminds.org.uk</a>
+                                <div class="helpline-tag">Mental health &middot; Young people</div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <div class="student-school-card">
+                        <h4>At your school or college</h4>
+                        <p>You can speak to a safeguarding lead, school counsellor, or trusted teacher. They are trained to help and will take you seriously.</p>
+                    </div>
+
+                    <section class="emergency-block" aria-labelledby="student-emergency-heading">
+                        <div class="emergency-icon" aria-hidden="true"></div>
+                        <div>
+                            <h3 id="student-emergency-heading" class="emergency-label">If you are in immediate danger</h3>
+                            <div class="emergency-number">Call 999</div>
+                            <p class="emergency-detail">
+                                For police, ambulance or fire. Only call if you or someone else is in danger right now.
+                            </p>
+                        </div>
+                    </section>
+
+                    <div class="button-row support-back-row">
+                        <button class="btn-back" onclick="showStep(6)">
+                            Back to my summary
+                        </button>
+                    </div>
+
+                    <footer class="support-footer">
+                        <p>Not legal advice. No personal data is collected or stored.</p>
+                    </footer>
+
+                </div>
+            </div>
+
+        </section>
+        <!-- end #support-page-student -->
+
+
+        <!-- ======================================================== -->
+        <!-- BLACKMAIL SUPPORT PAGE                                    -->
+        <!-- Shown when state.pathway === 'blackmail' and user clicks -->
+        <!-- "Find support near me" on the results page.              -->
+        <!-- DV and student support pages above are not touched.      -->
+        <!-- ======================================================== -->
+        <section id="support-page-blackmail" class="step-section">
+
+            <div class="support-page-shell">
+
+                <div class="support-hero">
+                    <div class="support-hero-content">
+                        <h2>Find support near you</h2>
+                        <p>
+                            Free and confidential. You do not need to have reported to the police to get help.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="support-body">
+
+                    <section class="support-section" aria-labelledby="blackmail-report-heading">
+                        <h3 id="blackmail-report-heading" class="support-section-heading">Report the crime</h3>
+                        <div class="helpline-grid">
+                            <div class="helpline-card">
+                                <div class="helpline-name">Police non-emergency</div>
+                                <div class="helpline-number">101</div>
+                                <div class="helpline-tag">Report blackmail &middot; Get a crime reference number</div>
+                            </div>
+                            <div class="helpline-card">
+                                <div class="helpline-name">Action Fraud</div>
+                                <div class="helpline-number">0300 123 2040</div>
+                                <a class="helpline-link" href="https://www.reportfraud.police.uk" target="_blank" rel="noopener noreferrer">reportfraud.police.uk</a>
+                                <div class="helpline-tag">Online &amp; financial blackmail</div>
+                            </div>
+                            <div class="helpline-card">
+                                <div class="helpline-name">CEOP</div>
+                                <a class="helpline-link" href="https://www.ceop.police.uk" target="_blank" rel="noopener noreferrer">ceop.police.uk</a>
+                                <div class="helpline-tag">Online sexual blackmail &amp; sextortion</div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="support-section" aria-labelledby="blackmail-images-heading">
+                        <h3 id="blackmail-images-heading" class="support-section-heading">Image-based abuse</h3>
+                        <div class="helpline-grid">
+                            <div class="helpline-card">
+                                <div class="helpline-name">Revenge Porn Helpline</div>
+                                <div class="helpline-number">0345 6000 459</div>
+                                <div class="helpline-tag">Adults 18+ &middot; Free &middot; Image removal help</div>
+                            </div>
+                            <div class="helpline-card">
+                                <div class="helpline-name">Stop NCii</div>
+                                <a class="helpline-link" href="https://www.stopncii.org" target="_blank" rel="noopener noreferrer">stopncii.org</a>
+                                <div class="helpline-tag">Block images spreading &middot; No police report needed</div>
+                            </div>
+                            <div class="helpline-card">
+                                <div class="helpline-name">The Cyber Helpline</div>
+                                <a class="helpline-link" href="https://www.thecyberhelpline.com" target="_blank" rel="noopener noreferrer">thecyberhelpline.com</a>
+                                <div class="helpline-tag">Digital abuse &middot; Online coercion &middot; Image threats</div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="support-section" aria-labelledby="blackmail-emotional-heading">
+                        <h3 id="blackmail-emotional-heading" class="support-section-heading">Emotional support</h3>
+                        <div class="helpline-grid">
+                            <div class="helpline-card">
+                                <div class="helpline-name">National Domestic Abuse Helpline</div>
+                                <div class="helpline-number">0808 2000 247</div>
+                                <div class="helpline-tag">Free &middot; 24 hours &middot; All genders</div>
+                            </div>
+                            <div class="helpline-card">
+                                <div class="helpline-name">Victim Support</div>
+                                <div class="helpline-number">08 08 16 89 111</div>
+                                <div class="helpline-tag">Free &middot; 24 hours &middot; Independent of police</div>
+                            </div>
+                            <div class="helpline-card">
+                                <div class="helpline-name">Samaritans</div>
+                                <div class="helpline-number">116 123</div>
+                                <div class="helpline-tag">Free &middot; 24 hours &middot; No judgement</div>
+                            </div>
+                            <div class="helpline-card">
+                                <div class="helpline-name">National Stalking Helpline</div>
+                                <div class="helpline-number">0808 802 0300</div>
+                                <div class="helpline-tag">If blackmail is part of a stalking pattern</div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="support-section" aria-labelledby="blackmail-community-heading">
+                        <h3 id="blackmail-community-heading" class="support-section-heading">Community support</h3>
+                        <div class="helpline-pair">
+                            <div class="helpline-card">
+                                <div class="helpline-name">Muslim Community Helpline</div>
+                                <div class="helpline-number">020 8904 8193</div>
+                                <div class="helpline-tag">Confidential &middot; Culturally sensitive</div>
+                            </div>
+                            <div class="helpline-card">
+                                <div class="helpline-name">Karma Nirvana</div>
+                                <div class="helpline-number">0800 5999 247</div>
+                                <div class="helpline-tag">Honour-based abuse &middot; Cultural coercion</div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="support-section" aria-labelledby="blackmail-legal-heading">
+                        <h3 id="blackmail-legal-heading" class="support-section-heading">Legal help</h3>
+                        <div class="helpline-pair">
+                            <div class="helpline-card">
+                                <div class="helpline-name">Civil Legal Advice</div>
+                                <div class="helpline-number">0345 345 4345</div>
+                                <div class="helpline-tag">Free legal aid eligibility check</div>
+                            </div>
+                            <div class="helpline-card">
+                                <div class="helpline-name">Rights of Women</div>
+                                <div class="helpline-number">020 7251 6577</div>
+                                <div class="helpline-tag">Free legal advice for women experiencing violence</div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="emergency-block" aria-labelledby="blackmail-emergency-heading">
+                        <div class="emergency-icon" aria-hidden="true"></div>
+                        <div>
+                            <h3 id="blackmail-emergency-heading" class="emergency-label">If you are in immediate danger</h3>
+                            <div class="emergency-number">Call 999</div>
+                            <p class="emergency-detail">
+                                For police, ambulance or fire. Only call if you or someone else is in danger right now.
+                            </p>
+                        </div>
+                    </section>
+
+                    <div class="button-row support-back-row">
+                        <button class="btn-back" onclick="showStep(6)">
+                            Back to my summary
+                        </button>
+                    </div>
+
+                    <footer class="support-footer">
+                        <p>Not legal advice. No personal data is collected or stored.</p>
+                    </footer>
+
+                </div>
+            </div>
+
+        </section>
+        <!-- end #support-page-blackmail -->
+
+    </div>
+    <!-- end #app -->
+
+    <!-- ============================================================ -->
+    <!-- JavaScript linked at the bottom so all HTML loads first      -->
+    <!-- All interactivity is handled in script.js                    -->
+    <!-- ============================================================ -->
+    <script src="script.js"></script>
+
+</body>
+</html>
